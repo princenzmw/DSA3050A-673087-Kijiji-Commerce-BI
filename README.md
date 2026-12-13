@@ -6,6 +6,7 @@
 **Repository:** `DSA3050A-673087-Kijiji-Commerce-BI`  
 **Currency:** Kenyan Shillings (KES)  
 **Period:** 2024-01-01 to 2025-12-31 (Order Dates); return events extend to 2026-01-29  
+**Live Published Report:** <a href="https://app.powerbi.com/view?r=eyJrIjoiMWQwYjkwMmMtMDc5YS00NzE3LTk0NjItZTlhN2U5NWY1OWJkIiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9&pageName=Page1_Executive" target="_blank" rel="noopener noreferrer">Open Interactive Power BI Service Dashboard</a>  
 
 > **Synthetic Data Notice:** All records in `data/raw/` represent fictional Kijiji Commerce operations created for academic assessment and do not reflect actual customer or company transactions.
 
@@ -147,6 +148,8 @@ Full DAX definitions and filter-context explanations are in [docs/dax_measures.m
 ---
 
 ## 8. Dashboard & Semantic Model Previews
+
+> Interactive web version: <a href="https://app.powerbi.com/view?r=eyJrIjoiMWQwYjkwMmMtMDc5YS00NzE3LTk0NjItZTlhN2U5NWY1OWJkIiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9&pageName=Page1_Executive" target="_blank" rel="noopener noreferrer">View Published Power BI Report (opens in new tab where supported)</a>
 
 ### Page 1: Executive Overview
 ![Executive Overview](screenshots/page_01_executive.png)
