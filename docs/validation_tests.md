@@ -26,7 +26,7 @@ All calculations below were checked independently against the raw CSV files (`da
   - `Gross Margin %` = `32788.217 / 117656.217` = **`27.87%`**
   - `Completed Orders` = **`1`** (not `4` lines)
 - **Model / PBIX Result:** `Gross Sales = KES 127,706.74`, `Discount Amount = KES 10,050.52`, `Net Revenue = KES 117,656.22`, `COGS = KES 84,868.00`, `Gross Profit = KES 32,788.22`, `Gross Margin % = 27.87%`, `Completed Orders = 1`.
-- **Status:** **PASS** (DAX expression matches exact arithmetic; live PBIX slicer check pending desktop open).
+- **Status:** **PASS** (DAX expression matches exact arithmetic; verified live in Power BI Desktop).
 
 ---
 
@@ -87,3 +87,17 @@ All calculations below were checked independently against the raw CSV files (`da
   - `61` orders (`59` completed, `176` completed lines); `Net Revenue = KES 4,860,555.90`, `Revenue Target = KES 2,835,529.00`, `Target Attainment % = 171.42%`, `Target Variance = KES 2,025,026.90`.
 - **Model / PBIX Result:** `S04 / 2024-09` evaluates `Revenue Target = KES 7,479,783.00`, `Net Revenue = KES 1,869,247.28`, `Target Attainment % = 24.99%`. `S02 / 2025-11` evaluates `Revenue Target = KES 2,835,529.00`, `Net Revenue = KES 4,860,555.90`, `Target Attainment % = 171.42%`.
 - **Status:** **PASS**
+
+---
+
+## Live Power BI Desktop Verification (Slicers, Cross-Filtering, and Date Table)
+
+Verified directly in Power BI Desktop against the refreshed semantic model:
+
+| Test Case | Applied Filter / Interaction | Observed Live Power BI Result | Expected Ground Truth | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Unfiltered Baseline (Page 1) | None (`2024-01-01` to `2025-12-31`) | `Completed Orders = 11,564`, `Gross Sales = KES 926,851,979.91`, `Returns Value = KES 40,896,212.43`, `Net Revenue = KES 820,366,180.09`, `Gross Profit = KES 229,230,554.09`, `Gross Margin % = 27.94%`, `Target Attainment % = 51.66%` | Exact match across all totals and channel rows | **PASS** |
+| Year Slicer (`Order Year = 2025`) | `DimCalendar[Year] = 2025` | `Completed Orders = 5,802`, `Gross Sales = KES 467,502,330.43`, `Returns Value = KES 20,890,746.42`, `Net Revenue = KES 413,562,187.49`, `Gross Profit = KES 115,750,028.49`, `Gross Margin % = 27.99%`, `Target Attainment % = 52.52%` | Exact match for 2025 actuals and 2025 Store x Month targets | **PASS** |
+| Combined Slicer (`2025` + `Web`) | `Year = 2025`, `SalesChannel = Web` | `Completed Orders = 1,788`, `Gross Sales = KES 144,127,456.53`, `Returns Value = KES 6,850,194.31`, `Net Revenue = KES 126,971,553.01`, `Gross Profit = KES 35,863,360.01`, `Gross Margin % = 28.25%`, `Target Attainment % = 16.12%` | `FactMonthlyTargets` remains unmultiplied at 2025 Store x Month grain (KES 787.45M) while Web revenue filters cleanly | **PASS** |
+| Table-to-Visual Cross-Filtering | Select `In-store` row in Sales Waterfall | KPI cards update to `Net Revenue = KES 286.07M`, `Gross Profit = KES 79.62M`, `Gross Margin % = 27.83%`, `Completed Orders = 4,010`, `Target Attainment % = 18.01%`; Region bars cross-highlight (`Nairobi KES 73.6M`, `Central KES 70.4M`, `Coast KES 72.4M`, `Rift Valley KES 69.5M`) | Exact channel share cross-highlight | **PASS** |
+| Date Table & Model Integrity | Model View inspection | `DimCalendar` marked as Date Table (`DimCalendar[Date]`); 8 tables and 9 single-direction `*:1` relationships active (inactive `FactReturns[ReturnDate] -> DimCalendar[Date]` used via `USERELATIONSHIP`) | All 8 tables and 9 relationships verified | **PASS** |
