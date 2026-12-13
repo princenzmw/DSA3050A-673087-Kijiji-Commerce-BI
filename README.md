@@ -146,7 +146,28 @@ Full DAX definitions and filter-context explanations are in [docs/dax_measures.m
 
 ---
 
-## 8. Key Findings and Known Limitations
+## 8. Dashboard & Semantic Model Previews
+
+### Page 1: Executive Overview
+![Executive Overview](screenshots/page_01_executive.png)
+
+### Page 2: Sales & Customers
+![Sales & Customers](screenshots/page_02_sales_customers.png)
+
+### Page 3: Returns & Profitability
+![Returns & Profitability](screenshots/page_03_returns_profit.png)
+
+### Page 4: Target Monitoring & Management Decisions
+![Target Monitoring](screenshots/page_04_targets.png)
+
+### Semantic Model & Power Query Profiling
+| Semantic Model (Star-Constellation Schema) | Power Query Cleaning & Profiling |
+| :---: | :---: |
+| ![Model View](screenshots/model_view.png) | ![Power Query Profiling](screenshots/PowerQuery_before_after.png) |
+
+---
+
+## 9. Key Findings and Known Limitations
 
 - **Eliminated revenue overstatement:** Filtering out `436` cancelled orders (`KES 32.34M` net after discount) and deducting `KES 40.90M` in returns removes `KES 73.24M` (`+8.93%`) of overstated revenue, leaving `KES 820.37M` `Net Revenue` (`+1.66%` YoY from `KES 406.80M` in 2024 to `KES 413.56M` in 2025).
 - **Margin dispersion & discount leakage:** `Office` (`30.53%` GM) outperforms `Electronics` (`24.03%` GM) and `Lifestyle - Sports` (`20.22%` GM). Promotional discounts (`15%` to `20%`) pushed `612` order lines below `UnitCostKES`.
@@ -156,7 +177,7 @@ Full DAX definitions and filter-context explanations are in [docs/dax_measures.m
 
 ---
 
-## 9. Authorship and AI-Assistance Disclosure
+## 10. Authorship and AI-Assistance Disclosure
 
 - **Author:** Prince NZAMUWE (Student ID: 673087).
 - **AI-Assistance Disclosure:** Google Antigravity (Gemini) assisted with Python data profiling, PBIP/TMDL/PBIR file scaffolding, documentation structuring, and HTML-to-PDF rendering. All business rules, Power Query transformations, DAX formulas, validation spot checks, and analytical interpretations were independently verified against the raw datasets.
