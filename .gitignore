@@ -1,0 +1,29 @@
+# Power BI temporary, backup, and cache files
+*.pbit
+*.pbix.bak
+~$*.pbix
+*.tmp
+.pbi/
+localSettings.json
+SecurityBindings
+
+# Python and local scratch artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local credentials and tokens (never commit secrets)
+.env
+*.pem
+*.key
+*token*
+*credentials*
